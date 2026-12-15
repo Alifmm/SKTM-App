@@ -107,7 +107,7 @@ const dist=path.join(__dirname,'..','dist');
 app.use(express.static(dist));
 app.use((req,res,next)=>{
     if(req.method!=='GET'|| 
-        req.path.starstWith('/api'))return next()
+        req.path.startsWith('/api'))return next()
         res.sendFile(path.join(dist, 'index.html'));
 });
 
