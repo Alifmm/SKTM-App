@@ -107,12 +107,15 @@ const dist=path.join(__dirname,'..','dist');
 app.use(express.static(dist));
 app.use((req,res,next)=>{
     if(req.method!=='GET'|| 
-        req.path.startWith('/api'))return next()
+        req.path.starstWith('/api'))return next()
         res.sendFile(path.join(dist, 'index.html'));
 });
 
 
 
-app.listen(process.env.PORT||3000,()=>
-console.log('Server Jalan'))
+if(!process.env.VERCEL){
+    app.listen(process.env.PORT || 3000, ()=>
+console.log('Server Jalan'));
+}
+module.exports=app
 
